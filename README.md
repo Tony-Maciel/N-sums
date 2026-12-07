@@ -1,7 +1,7 @@
 # N sums and N combinations
 ## PROBLEM: Given a number N (not known beforehand), the task is to calculate N nested loops and all the combinations of the N dimensional vector (x_0, x_1, ..., x_{N-1}), where x_i = 0, 1, ..., N-1.
 
-### tl;dr: Two programs have been made, the first is a meta program in python that calculates the N loops explicitely (practically without overhead) by writing, compiling and running a fortran file. The other is a C program that uses recursion to solve the latter problem above.
+### tl;dr: Two programs have been made, the first is a meta program in python that calculates the N loops explicitely (practically without overhead) by writing, compiling and running a fortran file. The other is a C program that uses recursion to solve the problem above.
 
 ### Solution 1 (N sums)
 My solution to this problem is to write a meta program in python that creates another program (in fortran) with the desired number of loops. In detail, this python program (nestedloops.py), reads the integer N, opens a new fortran file (nested.f90) and writes some boilerplate code required for it, declares the roughly N variables to be used in the loops in this fortran file, writes each loop explicitly, writes code to make the fortran file save the results of the loops in an output file and finally compile and run this fortran file. The actual calculation performed at the heart of all the loops is just a simple increment of an accumulator to count how many iterations of the innermost loop have been performed. The expected result is N^N.
